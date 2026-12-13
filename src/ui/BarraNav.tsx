@@ -13,6 +13,8 @@ const SECCIONES = [
 /** Barra inferior: acero satinado, índice rubí sobre la sección activa. */
 export function BarraNav() {
   const ruta = usePathname();
+  // En la sesión en curso la barra se oculta para no tocarla sin querer.
+  if (ruta.startsWith("/entreno/sesion")) return null;
   return (
     <nav
       aria-label="Secciones"

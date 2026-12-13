@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { BarraNav } from "@/ui/BarraNav";
 import { Boton } from "@/ui/Boton";
 import { Cita } from "@/ui/Cita";
 import { Cronometro } from "@/ui/Cronometro";
@@ -101,7 +100,6 @@ export default function Muestra() {
         </ul>
       </Tarjeta>
 
-      <BarraNav />
     </main>
   );
 }

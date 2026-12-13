@@ -1,34 +1,47 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Boton } from "./Boton";
 
 const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.max(0, Math.floor(s % 60))).padStart(2, "0")}`;
 
-/** Cronómetro de descanso: esfera pequeña con aguja rubí que recorre el tiempo. */
-export function Cronometro({ segundos }: { segundos: number }) {
+/**
+ * Cronómetro de descanso: esfera pequeña con aguja rubí que recorre el tiempo.
+ * arranque: cambia este número para que empiece solo (p. ej. al guardar una serie).
+ */
+export function Cronometro({ segundos, arranque = 0 }: { segundos: number; arranque?: number }) {
   const [restante, setRestante] = useState(segundos);
-  const [enMarcha, setEnMarcha] = useState(false);
-  const fin = useRef<number | null>(null);
+  const [fin, setFin] = useState<number | null>(null); // instante de fin si está en marcha
+  const [ultimoArranque, setUltimoArranque] = useState(arranque);
+
+  // Arranque externo (patrón de estado derivado de React, sin efectos).
+  if (arranque !== ultimoArranque) {
+    setUltimoArranque(arranque);
+    if (arranque) {
+      setRestante(segundos);
+      setFin(-segundos); // negativo = "empieza ahora con esta duración"; el efecto fija el instante
+    }
+  }
 
   useEffect(() => {
-    if (!enMarcha) return;
+    if (fin === null) return;
+    const finReal = fin < 0 ? Date.now() - fin * 1000 : fin;
     const t = setInterval(() => {
-      const r = Math.max(0, ((fin.current ?? 0) - Date.now()) / 1000);
+      const r = Math.max(0, (finReal - Date.now()) / 1000);
       setRestante(r);
       if (r <= 0) {
-        setEnMarcha(false);
+        setFin(null);
         navigator.vibrate?.([200, 100, 200]);
       }
     }, 250);
     return () => clearInterval(t);
-  }, [enMarcha]);
+  }, [fin]);
 
+  const enMarcha = fin !== null;
   const arrancar = () => {
     const desde = restante <= 0 ? segundos : restante;
-    fin.current = Date.now() + desde * 1000;
     setRestante(desde);
-    setEnMarcha(true);
+    setFin(-desde);
   };
 
   const angulo = ((segundos - restante) / segundos) * 360;
@@ -59,9 +72,9 @@ export function Cronometro({ segundos }: { segundos: number }) {
         <span className="cifras text-[44px] leading-none text-marfil" aria-live="polite">
           {fmt(restante)}
         </span>
-        <div className="flex gap-2">
+        <div className="flex gap-2 [&>button]:px-4">
           {enMarcha ? (
-            <Boton variante="contorno" onClick={() => setEnMarcha(false)}>
+            <Boton variante="contorno" onClick={() => setFin(null)}>
               Pausa
             </Boton>
           ) : (
@@ -70,7 +83,7 @@ export function Cronometro({ segundos }: { segundos: number }) {
           <Boton
             variante="contorno"
             onClick={() => {
-              setEnMarcha(false);
+              setFin(null);
               setRestante(segundos);
             }}
           >
