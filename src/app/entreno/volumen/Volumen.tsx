@@ -39,14 +39,14 @@ export function Volumen() {
                   <span className="text-[15px] text-acero-claro">{NOMBRE_MUSCULO[m]}</span>
                   <span className="cifras text-[18px] text-marfil">{decimal(n).replace(",0", "")}</span>
                 </div>
-                <div className="relative mt-1 h-2 rounded-full bg-black/40" role="img" aria-label={`${n} series, ${estado.replace("-", " ")}`}>
+                <div className="relative mt-1 h-2 rounded-full bg-[rgba(255,255,255,.06)]" role="img" aria-label={`${n} series, ${estado.replace("-", " ")}`}>
                   {/* banda 10-20 */}
                   <span
                     className="absolute inset-y-0 border-x border-acero-sombra bg-white/5"
                     style={{ left: `${(10 / TOPE) * 100}%`, width: `${(10 / TOPE) * 100}%` }}
                   />
                   <span
-                    className={`mecanico absolute inset-y-0 left-0 rounded-full transition-[width] ${estado === "en-rango" ? "bg-[#9B111E]" : "bg-acero"}`}
+                    className={`mecanico absolute inset-y-0 left-0 rounded-full transition-[width] ${estado === "en-rango" ? "bg-rubi-brillo" : "bg-acero"}`}
                     style={{ width: `${Math.min(n / TOPE, 1) * 100}%` }}
                   />
                 </div>

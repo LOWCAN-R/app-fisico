@@ -104,7 +104,7 @@ export function Ajustes() {
             <input type="time" value={p.horaEntreno} onChange={(e) => set({ horaEntreno: e.target.value })} className={campo} />
           </label>
           <label className="flex min-h-12 items-center gap-3 self-end text-acero-claro">
-            <input type="checkbox" checked={p.creatina} onChange={(e) => set({ creatina: e.target.checked })} className="h-5 w-5 accent-[#9B111E]" />
+            <input type="checkbox" checked={p.creatina} onChange={(e) => set({ creatina: e.target.checked })} className="h-5 w-5 accent-[#C2183A]" />
             Tomo creatina
           </label>
         </div>

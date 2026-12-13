@@ -85,7 +85,7 @@ export function Rutina() {
               type="checkbox"
               checked={d.opcional}
               onChange={(e) => guardar({ ...d, opcional: e.target.checked })}
-              className="h-5 w-5 accent-[#9B111E]"
+              className="h-5 w-5 accent-[#C2183A]"
             />
             Opcional (no cuenta para las notas ni la semana)
           </label>

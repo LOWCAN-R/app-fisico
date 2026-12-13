@@ -108,7 +108,7 @@ export function Nutricion() {
               <Cita fuente={fuente(ultima ? "snijders2019" : antesEntreno || despuesEntreno ? "kerksick2017" : "schoenfeld2018")} />
             </p>
             <div className="mt-3 flex gap-2">
-              <Link href={`/nutricion/anadir/?comida=${i}&fecha=${fecha}`} className="acero versalitas flex min-h-11 flex-1 items-center justify-center rounded-full text-[15px]">
+              <Link href={`/nutricion/anadir/?comida=${i}&fecha=${fecha}`} className="acero flex h-10 flex-1 items-center justify-center rounded-lg text-[14px] font-medium">
                 Añadir
               </Link>
               {items.length > 0 && (
@@ -157,7 +157,7 @@ export function Nutricion() {
               type="checkbox"
               checked={!!supl?.creatina}
               onChange={(e) => db().suplementos.put({ ...(supl ?? { fecha }), fecha, creatina: e.target.checked })}
-              className="h-6 w-6 accent-[#9B111E]"
+              className="h-6 w-6 accent-[#C2183A]"
             />
           </label>
         </Tarjeta>

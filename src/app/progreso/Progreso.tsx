@@ -300,7 +300,7 @@ function Fotos() {
           <option value="perfil">Perfil</option>
           <option value="espalda">Espalda</option>
         </select>
-        <label className="acero versalitas flex min-h-11 flex-1 cursor-pointer items-center justify-center rounded-full text-[15px]">
+        <label className="acero flex h-10 flex-1 cursor-pointer items-center justify-center rounded-lg text-[14px] font-medium">
           Añadir foto
           <input
             type="file"

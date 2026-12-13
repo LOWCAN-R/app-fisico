@@ -3,30 +3,39 @@ import type { ReactNode } from "react";
 
 export function Cabecera({ antetitulo, titulo, volver, extra }: { antetitulo?: string; titulo: string; volver?: string; extra?: ReactNode }) {
   return (
-    <header className="flex items-end justify-between gap-3 px-1">
+    <header className="banda col-span-full mb-1 flex flex-wrap items-end justify-between gap-3">
       <div>
         {volver ? (
-          <Link href={volver} className="versalitas -ml-1 inline-flex min-h-8 items-center px-1 text-[12px] text-texto-2">
-            ‹ {antetitulo ?? "Volver"}
+          <Link href={volver} className="-ml-1 inline-flex min-h-8 items-center gap-1 px-1 text-[12px] text-texto-2 transition-colors hover:text-marfil">
+            <span aria-hidden>←</span> {antetitulo ?? "Volver"}
           </Link>
         ) : (
-          antetitulo && <p className="versalitas text-[12px] text-texto-2">{antetitulo}</p>
+          antetitulo && <p className="mb-1.5 text-[12px] text-texto-2">{antetitulo}</p>
         )}
-        <h1 className="versalitas text-[22px] text-marfil">{titulo}</h1>
+        <h1 className="cifras text-[26px] font-semibold leading-tight tracking-[-0.025em] text-marfil sm:text-[28px]">{titulo}</h1>
       </div>
       {extra}
     </header>
   );
 }
 
-export function Pagina({ children }: { children: ReactNode }) {
-  return <main className="mx-auto flex max-w-lg flex-col gap-5 px-4 pb-32 pt-8">{children}</main>;
+/** Contenedor de página: una columna en móvil, dos en ordenador. */
+export function Pagina({ children, ancha = false }: { children: ReactNode; ancha?: boolean }) {
+  return (
+    <main
+      className={`cascada mx-auto grid max-w-[1280px] items-start gap-4 px-[clamp(16px,3vw,32px)] pb-24 pt-8 ${
+        ancha ? "" : "lg:grid-cols-2"
+      }`}
+    >
+      {children}
+    </main>
+  );
 }
 
 export function Fila({ children, href }: { children: ReactNode; href?: string }) {
-  const cls = "flex min-h-12 items-center justify-between gap-3 border-b border-acero-sombra/40 py-2 last:border-0";
+  const cls = "flex min-h-12 items-center justify-between gap-3 border-b border-[var(--ln)] py-2 last:border-0";
   return href ? (
-    <Link href={href} className={cls}>
+    <Link href={href} className={`${cls} transition-colors hover:text-marfil`}>
       {children}
     </Link>
   ) : (

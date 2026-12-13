@@ -1,45 +1,115 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { useState } from "react";
 
 const SECCIONES = [
-  { href: "/", nombre: "Inicio" },
-  { href: "/entreno", nombre: "Entreno" },
-  { href: "/nutricion", nombre: "Nutrición" },
-  { href: "/progreso", nombre: "Progreso" },
+  { href: "/", nombre: "Resumen" },
+  { href: "/entreno/", nombre: "Entreno" },
+  { href: "/nutricion/", nombre: "Nutrición" },
+  { href: "/progreso/", nombre: "Progreso" },
 ];
 
-/** Barra inferior: acero satinado, índice rubí sobre la sección activa. */
+const icono = { width: 14, height: 14, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "aria-hidden": true } as const;
+
+/** Barra superior: marca, buscador, accesos rápidos y pestañas con subrayado animado. */
 export function BarraNav() {
   const ruta = usePathname();
+  const router = useRouter();
+  const [q, setQ] = useState("");
   // En la sesión en curso la barra se oculta para no tocarla sin querer.
   if (ruta.startsWith("/entreno/sesion")) return null;
+  const activa = (href: string) => (href === "/" ? ruta === "/" : ruta.startsWith(href.replace(/\/$/, "")));
+
   return (
-    <nav
-      aria-label="Secciones"
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-acero-sombra/60 bg-[#0E0D0C]/92 backdrop-blur"
-      style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
+    <header
+      className="sticky top-0 z-30 border-b border-[var(--ln)] bg-[#0C0B0A]/82 backdrop-blur-md"
+      style={{ paddingTop: "env(safe-area-inset-top)" }}
     >
-      <ul className="mx-auto grid max-w-lg grid-cols-4">
+      <div className="mx-auto flex h-16 max-w-[1280px] items-center gap-3 px-[clamp(16px,3vw,32px)] sm:gap-6">
+        <Link href="/" className="flex flex-none items-center gap-2.5 text-marfil" aria-label="Cuaderno, inicio">
+          <span aria-hidden className="grid h-7 w-7 place-items-center rounded-lg border border-[var(--ln2)] bg-gradient-to-b from-[#24211E] to-[#141210]">
+            <span className="baguette" style={{ width: 3, height: 12 }} />
+          </span>
+          <span className="hidden text-[15px] font-semibold tracking-[-0.01em] sm:inline">Cuaderno</span>
+        </Link>
+
+        <form
+          role="search"
+          className="flex h-[38px] min-w-0 max-w-[560px] flex-1 items-center gap-2.5 rounded-[9px] border border-[var(--ln)] bg-[var(--s1)] px-3 transition-colors focus-within:border-acero-claro/40"
+          onSubmit={(e) => {
+            e.preventDefault();
+            router.push(`/nutricion/anadir/?q=${encodeURIComponent(q.trim())}`);
+          }}
+        >
+          <svg {...icono} width={16} height={16} strokeWidth={1.8} className="flex-none text-acero">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" />
+          </svg>
+          <input
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="Buscar alimentos"
+            aria-label="Buscar alimentos"
+            className="min-w-0 flex-1 bg-transparent text-[16px] text-marfil outline-none placeholder:text-[#6F6A63] sm:text-[14px]"
+          />
+        </form>
+
+        <div className="ml-auto flex flex-none items-center gap-2">
+          <Link
+            href="/progreso/"
+            className="contorno hidden h-9 items-center gap-2 rounded-lg px-3.5 text-[13px] transition-colors md:flex"
+          >
+            <svg {...icono} strokeWidth={1.8}>
+              <path d="M4 19h16M7 15l3-4 3 2 4-6" />
+            </svg>
+            Registrar peso
+          </Link>
+          <Link href="/nutricion/anadir/" className="acero flex h-9 items-center gap-1.5 rounded-lg px-3.5 text-[13px] transition-colors">
+            <svg {...icono} strokeWidth={2.2}>
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            <span className="hidden sm:inline">Añadir comida</span>
+            <span className="sm:hidden">Comida</span>
+          </Link>
+          <Link
+            href="/ajustes/"
+            aria-label="Ajustes"
+            className="ml-1 hidden h-8 w-8 place-items-center rounded-full border border-[var(--ln2)] bg-[#22201D] text-[12px] font-semibold sm:grid"
+          >
+            Á
+          </Link>
+        </div>
+      </div>
+
+      <nav aria-label="Secciones" className="mx-auto flex max-w-[1280px] gap-6 overflow-x-auto px-[clamp(16px,3vw,32px)]">
         {SECCIONES.map((s) => {
-          const activa = s.href === "/" ? ruta === "/" : ruta.startsWith(s.href);
+          const on = activa(s.href);
           return (
-            <li key={s.href}>
-              <Link
-                href={s.href}
-                aria-current={activa ? "page" : undefined}
-                className={`versalitas flex min-h-14 flex-col items-center justify-center gap-1.5 text-[13px] ${
-                  activa ? "text-marfil" : "text-texto-2"
-                }`}
-              >
-                <span aria-hidden className={`baguette ${activa ? "" : "opacity-0"}`} style={{ height: 10, width: 4 }} />
-                {s.nombre}
-              </Link>
-            </li>
+            <Link
+              key={s.href}
+              href={s.href}
+              aria-current={on ? "page" : undefined}
+              className={`relative flex h-11 flex-none items-center text-[13px] font-medium transition-colors hover:text-marfil ${on ? "text-marfil" : "text-acero"}`}
+            >
+              {s.nombre}
+              <span
+                aria-hidden
+                className="absolute inset-x-0 -bottom-px h-0.5 origin-center bg-gradient-to-r from-marfil to-rubi-brillo transition-transform duration-[450ms] [transition-timing-function:cubic-bezier(.3,1.4,.4,1)]"
+                style={{ transform: on ? "scaleX(1)" : "scaleX(0)" }}
+              />
+            </Link>
           );
         })}
-      </ul>
-    </nav>
+        <Link
+          href="/ajustes/"
+          aria-current={ruta.startsWith("/ajustes") ? "page" : undefined}
+          className={`relative flex h-11 flex-none items-center text-[13px] font-medium sm:hidden ${ruta.startsWith("/ajustes") ? "text-marfil" : "text-acero"}`}
+        >
+          Ajustes
+        </Link>
+      </nav>
+    </header>
   );
 }

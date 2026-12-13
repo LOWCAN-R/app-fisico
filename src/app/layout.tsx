@@ -1,19 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
+import { Inter, Inter_Tight } from "next/font/google";
 import "./globals.css";
 import { BarraNav } from "@/ui/BarraNav";
 import { RegistrarSW } from "@/ui/RegistrarSW";
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["300", "400", "500"],
+  weight: ["400", "500", "600"],
 });
 
-const manrope = Manrope({
-  variable: "--font-manrope",
+const interTight = Inter_Tight({
+  variable: "--font-inter-tight",
   subsets: ["latin"],
-  weight: ["300", "400", "500"],
+  weight: ["500", "600"],
 });
 
 export const metadata: Metadata = {
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#121111",
+  themeColor: "#0C0B0A",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -32,15 +32,15 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es-ES" className={`${cormorant.variable} ${manrope.variable} antialiased`}>
+    <html lang="es-ES" className={`${inter.variable} ${interTight.variable} antialiased`}>
       <body
         style={{
           paddingTop: "env(safe-area-inset-top)",
           paddingBottom: "env(safe-area-inset-bottom)",
         }}
       >
-        {children}
         <BarraNav />
+        {children}
         <RegistrarSW />
       </body>
     </html>

@@ -156,7 +156,7 @@ export function Sesion() {
                     setVerAlternativas(false);
                   }}
                   aria-current={k === i ? "step" : undefined}
-                  className={`flex min-h-11 items-center gap-2 whitespace-nowrap rounded-full border px-4 text-[14px] ${
+                  className={`flex h-9 items-center gap-2 whitespace-nowrap rounded-lg border px-3.5 text-[13px] transition-colors ${
                     k === i ? "border-acero-claro text-marfil" : "border-acero-sombra/60 text-texto-2"
                   }`}
                 >
@@ -255,7 +255,7 @@ export function Sesion() {
                 type="checkbox"
                 checked={form.calentamiento}
                 onChange={(e) => setForm({ ...form, calentamiento: e.target.checked })}
-                className="h-5 w-5 accent-[#9B111E]"
+                className="h-5 w-5 accent-[#C2183A]"
               />
               Serie de calentamiento
             </label>

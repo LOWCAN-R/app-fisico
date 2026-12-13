@@ -25,7 +25,7 @@ export function Anadir() {
   const comida = Number(q.get("comida") ?? 0);
   const fecha = q.get("fecha") ?? claveDia();
   const [pestaña, setPestaña] = useState<Pestaña>("buscar");
-  const [texto, setTexto] = useState("");
+  const [texto, setTexto] = useState(q.get("q") ?? "");
   const [elegido, setElegido] = useState<Alimento | null>(null);
   const [gramos, setGramos] = useState("");
 
@@ -82,7 +82,7 @@ export function Anadir() {
           <label className="mt-4 flex min-h-10 items-center gap-3 text-[14px] text-acero-claro">
             <input
               type="checkbox"
-              className="h-5 w-5 accent-[#9B111E]"
+              className="h-5 w-5 accent-[#C2183A]"
               defaultChecked={!!porId[elegido.id]?.favorito}
               onChange={async (e) => {
                 const a = { ...elegido, favorito: e.target.checked };
@@ -121,7 +121,7 @@ export function Anadir() {
             role="tab"
             aria-selected={pestaña === k}
             onClick={() => setPestaña(k)}
-            className={`min-h-11 whitespace-nowrap rounded-full border px-4 text-[14px] ${pestaña === k ? "border-acero-claro text-marfil" : "border-acero-sombra/60 text-texto-2"}`}
+            className={`h-9 whitespace-nowrap rounded-lg border px-3.5 text-[13px] transition-colors ${pestaña === k ? "border-acero-claro text-marfil" : "border-acero-sombra/60 text-texto-2"}`}
           >
             {n}
           </button>
