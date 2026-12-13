@@ -24,6 +24,18 @@ La app está publicada en Vercel (ver más abajo). Abre su dirección en el móv
 
 Después ábrela siempre desde el icono. Funciona sin conexión una vez abierta.
 
+## Usarla en el ordenador
+
+Abre la misma dirección en el navegador del ordenador. Para tenerla como app, con su propia ventana:
+
+- **Chrome o Edge (Windows y Mac):** pulsa el icono de instalar que aparece a la derecha de la barra de direcciones (una pantalla con una flecha), o menú ⋮ → «Enviar, guardar y compartir» → «Instalar página como aplicación».
+- **Safari en Mac (macOS Sonoma o posterior):** menú Archivo → «Añadir al Dock».
+
+**Los datos no se sincronizan entre el móvil y el ordenador.** Cada dispositivo (y cada navegador)
+tiene su propia copia. Para pasar los datos de uno a otro: Ajustes → Exportar en el que tiene los
+datos, y Ajustes → Importar en el otro (importar sustituye lo que hubiera). Lo práctico es apuntar
+en un solo dispositivo, normalmente el móvil, y usar el ordenador para consultar.
+
 **Importante:** los datos viven en el navegador del móvil. Haz una copia de vez en cuando en
 Ajustes → Exportar, y guárdala (por ejemplo en iCloud Drive o Google Drive).
 
