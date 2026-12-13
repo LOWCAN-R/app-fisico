@@ -1,26 +1,172 @@
 @import "tailwindcss";
 
+/*
+ * Sistema de diseño "lujo discreto".
+ * Esfera negra fumé con líneas grabadas, acero satinado y rubí escaso.
+ * Contrastes medidos (WCAG AA): marfil 10,8:1, acero claro 7,3:1 y
+ * texto secundario 5,7:1 sobre la zona más clara de la esfera (#3A332D).
+ * El rubí nunca se usa como color de texto: solo en marcadores y agujas.
+ */
+
+@theme {
+  --color-esfera-centro: #3a332d;
+  --color-esfera-borde: #121111;
+  --color-marfil: #f2efea;
+  --color-acero-claro: #ccc6bd;
+  --color-acero: #9a958e;
+  --color-acero-sombra: #6b6864;
+  --color-texto-2: #b5afa6;
+  --color-rubi: #9b111e;
+  --color-rubi-oscuro: #701f32;
+  --color-rubi-brillo: #c2183a;
+
+  --font-cifras: var(--font-cormorant), "Times New Roman", serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+
+  --ease-mecanico: cubic-bezier(0.45, 0.05, 0.2, 1);
+  --radius-caja: 24px;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+  /* Líneas horizontales en relieve: luz de 1 px, sombra de 1 px, cada 7 px. */
+  --grabado: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.035) 0 1px,
+    rgba(0, 0, 0, 0.35) 1px 2px,
+    transparent 2px 7px
+  );
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  min-width: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--color-esfera-borde);
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--color-marfil);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  min-height: 100dvh;
+  overflow-x: clip;
+}
+
+/* La esfera: fija detrás de todo (iOS no admite background-attachment: fixed). */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    var(--grabado),
+    radial-gradient(
+      ellipse 85% 70% at 50% 42%,
+      var(--color-esfera-centro) 0%,
+      #262220 48%,
+      var(--color-esfera-borde) 100%
+    );
+}
+
+/* Cifras tabulares, como un fechador. */
+.cifras {
+  font-family: var(--font-cifras);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1, "tnum" 1;
+}
+
+/* Títulos en versalitas con mucho espaciado. */
+.versalitas {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.22em;
+  font-weight: 400;
+}
+
+/* Tarjeta con forma de caja de reloj. */
+.caja {
+  position: relative;
+  border-radius: var(--radius-caja);
+  background:
+    var(--grabado),
+    linear-gradient(180deg, #3b3530 0%, #2e2a26 100%);
+  border: 1px solid rgba(204, 198, 189, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 10px 30px -12px rgba(0, 0, 0, 0.7);
+}
+
+/* Botón principal: acero cepillado con brillo fino arriba. */
+.acero {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.05) 0 1px,
+      rgba(0, 0, 0, 0.03) 1px 3px
+    ),
+    linear-gradient(180deg, #d9d4cc 0%, #b4aea6 55%, #8f8a83 100%);
+  color: #0d0c0b;
+  border: 1px solid #6b6864;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+    0 6px 16px -8px rgba(0, 0, 0, 0.8);
+}
+.acero:active {
+  background: linear-gradient(180deg, #b4aea6 0%, #8f8a83 100%);
+}
+
+/* Botón secundario: contorno satinado. */
+.contorno {
+  border: 1px solid rgba(204, 198, 189, 0.45);
+  color: var(--color-acero-claro);
+  background: rgba(0, 0, 0, 0.15);
+}
+
+/* Índice baguette: rubí con filo de acero. */
+.baguette {
+  display: inline-block;
+  width: 6px;
+  height: 18px;
+  border-radius: 1px;
+  background: linear-gradient(90deg, #701f32 0%, #c2183a 45%, #9b111e 60%, #701f32 100%);
+  box-shadow:
+    0 0 0 1px rgba(204, 198, 189, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.baguette[data-estado="apagado"] {
+  background: linear-gradient(90deg, #2a2725, #3b3734, #2a2725);
+  box-shadow: 0 0 0 1px rgba(154, 149, 142, 0.45);
+}
+
+/* Ventana de fecha. */
+.ventana {
+  background: #f2efea;
+  color: #0d0c0b;
+  border-radius: 4px;
+  box-shadow:
+    inset 0 1px 3px rgba(0, 0, 0, 0.45),
+    0 0 0 1px #6b6864,
+    0 0 0 3px rgba(204, 198, 189, 0.25);
+}
+
+.mecanico {
+  transition-duration: 450ms;
+  transition-timing-function: var(--ease-mecanico);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-acero-claro);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
