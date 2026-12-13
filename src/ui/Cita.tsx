@@ -27,7 +27,9 @@ export function Cita({ fuente }: { fuente: Fuente }) {
           role="note"
           className="caja absolute right-0 z-20 mt-1 block w-[min(18rem,80vw)] p-4 text-left text-[13px] leading-snug text-acero-claro"
         >
-          <span className="block text-marfil">{fuente.autores} ({fuente.anio})</span>
+          <span className="versalitas block text-[11px] text-texto-2">{fuente.tipo}</span>
+          <span className="mt-1 block text-marfil">{fuente.respalda}</span>
+          <span className="mt-2 block border-t border-acero-sombra/50 pt-2">{fuente.autores} ({fuente.anio})</span>
           <span className="mt-1 block">{fuente.titulo}</span>
           <span className="mt-1 block italic text-texto-2">{fuente.revista}</span>
           <a

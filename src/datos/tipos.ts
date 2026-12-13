@@ -17,6 +17,10 @@ export type Perfil = {
   horasComidas: string[]; // "11:00"…
   horaEntreno: string;
   creatina: boolean;
+  /** Parámetros de cálculo de objetivos. */
+  proteinaGkg: number;
+  grasaPct: number;
+  superavit: number;
 };
 
 export type ObjetivoNutricion = {

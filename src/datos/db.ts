@@ -1,6 +1,10 @@
 import Dexie, { type EntityTable } from "dexie";
 import { EJERCICIOS } from "@/semillas/ejercicios";
 import { RUTINA } from "@/semillas/rutina";
+import { ALIMENTOS } from "@/semillas/alimentos";
+import { PLANTILLAS } from "@/semillas/plantillas";
+import { PERFIL_INICIAL, objetivoDesdePerfil } from "./perfil";
+import { claveDia } from "@/dominio/fechas";
 import type {
   Alimento,
   DiaRutina,
@@ -62,6 +66,10 @@ export class BaseDatos extends Dexie {
     this.on("populate", (tx) => {
       tx.table("ejercicios").bulkAdd(EJERCICIOS);
       tx.table("diasRutina").bulkAdd(RUTINA);
+      tx.table("alimentos").bulkAdd(ALIMENTOS);
+      tx.table("plantillasComida").bulkAdd(PLANTILLAS);
+      tx.table("perfil").add(PERFIL_INICIAL);
+      tx.table("objetivosNutricion").add(objetivoDesdePerfil(PERFIL_INICIAL, PERFIL_INICIAL.pesoInicialKg, claveDia(), "calculado"));
     });
   }
 }
