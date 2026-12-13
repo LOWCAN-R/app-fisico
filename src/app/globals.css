@@ -392,10 +392,98 @@ textarea {
     transition-duration: 0.01ms !important;
     animation: none !important;
   }
+  .cortina {
+    display: none;
+  }
 }
 
+/* Cambio de página: cortina con filo rubí + página que entra en el sentido de la pestaña. */
 .cambio-pagina {
-  animation: entrar 0.55s var(--ease-mecanico) both;
+  animation: pagina-dcha 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.12s both;
+}
+.cambio-pagina.desde-izq {
+  animation-name: pagina-izq;
+}
+.cambio-inicial {
+  animation: aparecer 0.5s ease-out both;
+}
+@keyframes pagina-dcha {
+  from {
+    opacity: 0;
+    translate: 48px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes pagina-izq {
+  from {
+    opacity: 0;
+    translate: -48px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}
+.cortina {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 25;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent 0, rgba(12, 11, 10, 0.96) 18%, #0c0b0a 60%),
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 5px);
+  animation: cortina 0.75s cubic-bezier(0.7, 0, 0.2, 1) both;
+}
+.cortina::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  background: linear-gradient(180deg, transparent, #c2183a 20%, #f0a3ae 50%, #c2183a 80%, transparent);
+  box-shadow: 0 0 24px 4px rgba(194, 24, 58, 0.55);
+}
+.cortina-izq {
+  transform: scaleX(-1);
+}
+@keyframes cortina {
+  from {
+    clip-path: inset(0 0 0 0);
+    translate: 0 0;
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    translate: 105% 0;
+  }
+}
+.cortina-izq {
+  animation-name: cortina-izq;
+}
+@keyframes cortina-izq {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: -105% 0;
+  }
+}
+/* Pestañas: sin barra de desplazamiento visible. */
+.sin-barra {
+  scrollbar-width: none;
+}
+.sin-barra::-webkit-scrollbar {
+  display: none;
 }
 
 /* Casillas: oscuras con marca marfil y fondo rubí al marcar. */

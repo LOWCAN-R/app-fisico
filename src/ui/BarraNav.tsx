@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 
 const SECCIONES = [
   { href: "/", nombre: "Resumen" },
@@ -18,6 +18,17 @@ export function BarraNav() {
   const ruta = usePathname();
   const router = useRouter();
   const [q, setQ] = useState("");
+  const nav = useRef<HTMLElement>(null);
+  const [marca, setMarca] = useState({ x: 0, w: 0 });
+  useLayoutEffect(() => {
+    const medir = () => {
+      const el = nav.current?.querySelector<HTMLElement>('[aria-current="page"]');
+      setMarca(el ? { x: el.offsetLeft, w: el.offsetWidth } : { x: 0, w: 0 });
+    };
+    medir();
+    window.addEventListener("resize", medir);
+    return () => window.removeEventListener("resize", medir);
+  }, [ruta]);
   // En la sesión en curso la barra se oculta para no tocarla sin querer.
   if (ruta.startsWith("/entreno/sesion")) return null;
   const activa = (href: string) => (href === "/" ? ruta === "/" : ruta.startsWith(href.replace(/\/$/, "")));
@@ -83,7 +94,12 @@ export function BarraNav() {
         </div>
       </div>
 
-      <nav aria-label="Secciones" className="mx-auto flex max-w-[1280px] gap-6 overflow-x-auto px-[clamp(16px,3vw,32px)]">
+      <nav ref={nav} aria-label="Secciones" className="sin-barra relative mx-auto flex max-w-[1280px] gap-6 overflow-x-auto overflow-y-hidden px-[clamp(16px,3vw,32px)]">
+        <span
+          aria-hidden
+          className="pointer-events-none absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-marfil via-rubi-texto to-rubi-brillo shadow-[0_0_12px_rgba(194,24,58,.7)] transition-[translate,width,opacity] duration-500 [transition-timing-function:cubic-bezier(.3,1.3,.4,1)]"
+          style={{ translate: `${marca.x}px 0`, width: marca.w, opacity: marca.w ? 1 : 0 }}
+        />
         {SECCIONES.map((s) => {
           const on = activa(s.href);
           return (
@@ -94,11 +110,6 @@ export function BarraNav() {
               className={`relative flex h-11 flex-none items-center text-[13px] font-medium transition-colors hover:text-marfil ${on ? "text-marfil" : "text-acero"}`}
             >
               {s.nombre}
-              <span
-                aria-hidden
-                className="absolute inset-x-0 -bottom-px h-0.5 origin-center bg-gradient-to-r from-marfil to-rubi-brillo transition-transform duration-[450ms] [transition-timing-function:cubic-bezier(.3,1.4,.4,1)]"
-                style={{ transform: on ? "scaleX(1)" : "scaleX(0)" }}
-              />
             </Link>
           );
         })}

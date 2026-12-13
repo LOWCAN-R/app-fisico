@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { sugerirProgresion } from "@/dominio/progresion";
+import { leerCargas } from "@/asesor/aplicar";
 import { db } from "@/datos/db";
 import { sesionAbierta, terminarSesion, ultimaMarca } from "@/datos/entreno";
 import type { Serie } from "@/datos/tipos";
@@ -61,6 +62,7 @@ export function Sesion() {
   const ej = datos && datos.sesion ? datos.ejercicios[ejercicioId] : undefined;
   const hechas = datos && datos.sesion ? datos.series.filter((s) => s.ejercicioId === ejercicioId).sort((a, b) => a.orden - b.orden) : [];
   const trabajo = hechas.filter((s) => !s.calentamiento);
+  const cargaAsesor = ejercicioId ? leerCargas()[ejercicioId] : undefined;
   const sugerencia = p && ej && previas ? sugerirProgresion(previas, { ...p, tipo: ej.tipo, salto: ej.salto }) : null;
 
   // Prellenar con la última serie de hoy, o con la sugerencia de la última sesión
@@ -70,7 +72,7 @@ export function Sesion() {
   if (p && claveForm !== ultimaClave) {
     setUltimaClave(claveForm);
     const ultima = trabajo[trabajo.length - 1];
-    const pesoBase = ultima?.peso ?? (sugerencia && sugerencia.accion !== "sin-datos" ? sugerencia.pesoSugerido : undefined);
+    const pesoBase = ultima?.peso ?? cargaAsesor?.peso ?? (sugerencia && sugerencia.accion !== "sin-datos" ? sugerencia.pesoSugerido : undefined);
     setForm({
       peso: pesoBase != null ? String(pesoBase).replace(".", ",") : "",
       reps: ultima ? String(ultima.reps) : "",
@@ -190,6 +192,12 @@ export function Sesion() {
                 {previas && previas.length ? previas.filter((s) => !s.calentamiento).map(marca).join(" / ") : "sin registros"}
               </span>
             </p>
+            {cargaAsesor && (
+              <p className="text-rubi-texto">
+                Asesor: {String(cargaAsesor.peso).replace(".", ",")} kg × {cargaAsesor.repsMin}-{cargaAsesor.repsMax}
+                {cargaAsesor.nota ? ` · ${cargaAsesor.nota}` : ""}
+              </p>
+            )}
             {sugerencia && sugerencia.accion !== "sin-datos" && (
               <p className={sugerencia.accion === "subir" ? "text-marfil" : ""}>
                 {sugerencia.accion === "subir" && <span className="baguette mr-2 align-middle" style={{ height: 12, width: 4 }} />}

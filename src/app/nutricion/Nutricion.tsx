@@ -10,6 +10,7 @@ import { useConsulta } from "@/datos/useDb";
 import { fuente } from "@/semillas/fuentes";
 import { BarraMacro } from "@/ui/BarraMacro";
 import { Boton } from "@/ui/Boton";
+import { BotonesAsesor } from "@/ui/Asesor";
 import { Cabecera, Pagina } from "@/ui/Cabecera";
 import { Cita } from "@/ui/Cita";
 import { entero } from "@/ui/formato";
@@ -45,7 +46,9 @@ export function Nutricion() {
         antetitulo={fecha === hoy ? "Hoy" : fechaLarga.format(desdeClave(fecha))}
         titulo="Nutrición"
         extra={
-          <span className="flex">
+          <span className="flex flex-wrap items-start justify-end gap-2">
+            <BotonesAsesor ambito="nutricion" />
+            <span className="flex">
             <button type="button" aria-label="Día anterior" onClick={() => setFecha(sumarDias(fecha, -1))} className="h-11 w-11 text-[20px] text-acero-claro">
               ‹
             </button>
@@ -58,6 +61,7 @@ export function Nutricion() {
             >
               ›
             </button>
+            </span>
           </span>
         }
       />

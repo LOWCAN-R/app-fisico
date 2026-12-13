@@ -6,6 +6,7 @@ import { db } from "@/datos/db";
 import { empezarSesion, sesionAbierta, sesionesDeLaSemana } from "@/datos/entreno";
 import { useConsulta } from "@/datos/useDb";
 import { Boton } from "@/ui/Boton";
+import { BotonesAsesor } from "@/ui/Asesor";
 import { Cabecera, Fila, Pagina } from "@/ui/Cabecera";
 import { SemanaIndices } from "@/ui/Indices";
 import { Tarjeta } from "@/ui/Tarjeta";
@@ -37,7 +38,7 @@ export function EntrenoInicio({ principios }: { principios: { titulo: string; te
 
   return (
     <Pagina>
-      <Cabecera antetitulo={NOMBRES_DIA[d]} titulo="Entreno" />
+      <Cabecera antetitulo={NOMBRES_DIA[d]} titulo="Entreno" extra={<BotonesAsesor ambito="entreno" />} />
 
       <Tarjeta titulo="Esta semana" extra={<span className="cifras text-[17px] text-acero-claro">{hechos.length} / {dias.filter((x) => !x.opcional).length}</span>}>
         <SemanaIndices plan={dias.map((x) => x.dia)} hechos={hechos} hoy={d} />
